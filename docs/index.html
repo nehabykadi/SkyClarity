@@ -647,6 +647,62 @@
   </div>
 </section>
 
+<section id="results">
+  <div class="wide">
+    <p class="label">Results &amp; Conclusion</p>
+    <h2>What we found</h2>
+    <p class="lede">We asked whether night sky visibility in the Boulder area can be predicted by combining weather, smoke, moonlight and light pollution. Our data describe how often good conditions occur, but our models did not predict what an observer would report better than a baseline that knows only the site.</p>
+
+    <ul class="q-list">
+      <li>
+        <span class="q-mark">1</span>
+        <p>Boulder-area nights are clear, smoke-free and moonless at the same time <strong>9.3% of the time</strong>, or about two to three nights per month at a given site. The rate is highest in September (11.9%) and lowest in December (4.8%), and 2019 had the highest yearly rate (14.5%).</p>
+      </li>
+      <li>
+        <span class="q-mark">2</span>
+        <p>Smoke cancels <strong>about 88% of summer's 25.5-point clear-sky advantage</strong>, or 28% if light plumes are not counted. Observers still report skies that are 0.40 magnitudes better in wildfire season, which likely reflects the nights they choose.</p>
+      </li>
+      <li>
+        <span class="q-mark">3</span>
+        <p>After accounting for site, <strong>cloud cover is the only condition with a clear association</strong> (−0.18 magnitudes per standard deviation). The associations for smoke, PM2.5 and the moon cannot be distinguished from zero in these reports.</p>
+      </li>
+      <li>
+        <span class="q-mark">4</span>
+        <p><strong>Day-before information does not beat the site-only baseline.</strong> The baseline's test MAE is 1.05 magnitudes, compared with 1.13 for ridge regression and 1.09 for gradient-boosted trees.</p>
+      </li>
+    </ul>
+    <p style="margin-top:36px;">Together, these results show a gap between the conditions over a site and what observers report. In our data, site carries most of the information about reported visibility, and the reports' noise and selection limit what the nightly conditions can add.</p>
+
+    <div class="eda-block">
+      <h3>Real-world significance</h3>
+      <p class="finding"><strong>For stargazers and astrophotographers</strong>, the results show that location carries more information about reported visibility than the previous night's weather. Conditions also vary over the year: September has the highest good-night rate and December the lowest, and 59% of clear August nights have a smoke plume overhead. A clear night in summer is therefore often not a smoke-free one.</p>
+      <p class="finding"><strong>For astro-tourism operators and educators</strong>, the monthly rates describe how often good conditions occur, but they are long-run averages and do not identify which nights will be good. Even in September, about 12% of site-nights meet our definition. <strong>For land managers and dark-sky advocates</strong>, the differences between sites are consistent with light pollution being a main driver of what people can see, but our analysis does not measure the effect of a change in lighting.</p>
+      <p class="finding"><strong>For visibility prediction</strong>, the site median is a difficult baseline to beat. The added complexity of ridge regression and gradient-boosted trees did not lower the test error.</p>
+    </div>
+
+    <div class="eda-block">
+      <h3>Limitations</h3>
+      <p class="finding"><strong>No ground truth.</strong> Limiting magnitude is a whole-number, naked-eye rating that depends on the observer's eyesight, dark adaptation and chart matching. Accuracy here means agreement with volunteer reports, not with the true darkness of the sky.</p>
+      <p class="finding"><strong>Selected and uneven reports.</strong> Three sites hold 59% of cleaned reports, several sites have fewer than 10 test reports, and Pawnee Buttes and the Rocky Mountain National Park site have none. Only 59 of the 658 test reports are from June to September. Our findings from the reports mostly describe the Boulder and Denver areas outside of summer and are not representative of rural sites.</p>
+      <p class="finding"><strong>Approximate conditions.</strong> Cloud cover is modelled, HMS plumes are drawn from daytime images, and PM2.5 can come from a distant monitor. The smoke result in question 2 also depends on the definition of smoke, with the share of the advantage lost falling from 88% to 28% when light plumes are not counted. NOAA's July 2022 change in how it records smoke makes comparisons across years less certain.</p>
+      <p class="finding"><strong>Not a true forecast test.</strong> In question 4, day-before weather means the previous night's modelled conditions and not a forecast for the coming night. Light pollution uses the annual value for that same year, which is not available until the year ends, so that feature is not strictly known the day before.</p>
+      <p class="finding"><strong>Validation choices.</strong> Cross-validation folds were scored only on sites seen in their training years, because Crestone first appears in 2022 and made up 107 of that year's 205 reports. This matches our test set but does not measure performance at a new site. The test years were never used for tuning, although the final script was re-run after package versions were pinned. The best tree settings are nearly tied in cross-validation, so the selected setting can vary between computers, which changed the trees' test MAE by about 0.01 magnitudes. Neither model beat the baseline in any run.</p>
+    </div>
+
+    <div class="takeaways">
+      <h3>Future work</h3>
+      <ul>
+        <li><strong>Use real forecasts.</strong> Replacing the previous night's weather with archived forecasts for the target night would test the day-before question directly.</li>
+        <li><strong>Use a better outcome measure.</strong> Only 327 cleaned reports include a usable sky quality meter reading. Fixed meters at a few sites would reduce observer noise and record nights when nobody goes out.</li>
+        <li><strong>Match conditions more closely.</strong> Using weather at the hour and location of each report, instead of a nightly average at a site up to 25 km away, could recover some of the cloud signal.</li>
+        <li><strong>Model the observer and the scale.</strong> A stable, anonymous observer identifier would help separate observer effects from site effects, and an ordinal model would fit the 1–7 rating more naturally.</li>
+        <li><strong>Collect reports on poor nights.</strong> Observing on planned dates, including smoky, cloudy and moonlit nights, would reduce selection bias and make those effects easier to measure.</li>
+        <li><strong>Test on new places.</strong> Holding out entire sites would show whether light pollution and elevation are enough to predict visibility where there is no reporting history.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="team">
   <div class="wide">
     <p class="label">Team</p>
