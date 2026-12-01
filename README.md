@@ -92,6 +92,9 @@ Run `src/prep.py` first: it builds `data/model_ready/` from the cleaned datasets
 
 The cleaned datasets are already in the repository. To rebuild them from the original sources, see [`data/README.md`](data/README.md) and `data/build_dataset.py`.
 
+## Milestone 4: Presenting
+
+Final slides for the project can be found here https://canva.link/5tcrph9wf03bf5e
 ## Milestone Roadmap
 
 ![Milestone Map](docs/images/Milestone.png)
